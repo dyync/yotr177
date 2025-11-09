@@ -975,7 +975,7 @@ def get_vip_image_path(image_file):
 
 
 def vip_settings_change(req_settings,req_input_path,req_vip_cv2_oil_pinsel,req_vip_cv2_oil_radius,req_vip_cv2_aquarell_pinsel,req_vip_cv2_aquarell_radius,req_vip_cv2_bleistift_pinsel,req_vip_cv2_point_color):
-    if req_settings == "Ölgemalde":
+    if req_settings == "Ölgemälde":
         res_output,res_text = vip_generate_oil(req_input_path,req_vip_cv2_oil_pinsel,req_vip_cv2_oil_radius)
         return ['oil', gr.update(visible=True), gr.update(visible=False), gr.update(visible=False), gr.update(visible=False), f'{res_output}', f'{res_text}']
     
@@ -3059,8 +3059,13 @@ def create_app():
                 vip_generate_oil,
                 [vip_image_input_path,vip_cv2_oil_pinsel,vip_cv2_oil_radius],
                 [vip_output,vip_output_text]
+            ).then(
+                lambda: ['oil', gr.update(visible=True), gr.update(visible=False), gr.update(visible=False), gr.update(visible=False)],
+                None,
+                [vip_settings_text,row_vip_settings_oil,row_vip_settings_aquarell,row_vip_settings_bleistift,row_vip_settings_point]
             )
-            
+
+
             vip_settings_radio.change(
                 vip_settings_change,
                 [vip_settings_radio,vip_image_input_path,vip_cv2_oil_pinsel,vip_cv2_oil_radius,vip_cv2_aquarell_pinsel,vip_cv2_aquarell_radius,vip_cv2_bleistift_pinsel,vip_cv2_point_color],
