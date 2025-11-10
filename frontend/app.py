@@ -975,7 +975,7 @@ def get_vip_image_path(image_file):
 
 
 def vip_settings_change(req_settings,req_input_path,req_vip_cv2_oil_pinsel,req_vip_cv2_oil_radius,req_vip_cv2_aquarell_pinsel,req_vip_cv2_aquarell_radius,req_vip_cv2_bleistift_pinsel,req_vip_cv2_point_color):
-    if req_settings == "Ölgemälde":
+    if req_settings == "Öl":
         res_output,res_text = vip_generate_oil(req_input_path,req_vip_cv2_oil_pinsel,req_vip_cv2_oil_radius)
         return ['oil', gr.update(visible=True), gr.update(visible=False), gr.update(visible=False), gr.update(visible=False), f'{res_output}', f'{res_text}']
     
